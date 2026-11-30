@@ -1,0 +1,18 @@
+{
+  "name": "everything-sticky",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "#BuildHybridAI — capture anything (photo, quote, book page) and it becomes an AI sticky note. On-device Gemini Nano when available, Firebase AI Logic cloud fallback otherwise.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

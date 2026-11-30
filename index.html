@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Everything Sticky — capture anything and it becomes an AI sticky note. On-device Gemini Nano when available, cloud fallback otherwise. #BuildHybridAI" />
+  <title>Everything Sticky — capture anything, stick it anywhere</title>
+  <meta name="theme-color" content="#ffd43b" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='2' fill='%23FFD43B' transform='rotate(-6 16 16)'/%3E%3Cpath d='M3 21l8 8h-8z' fill='%23c9a227' transform='rotate(-6 16 16)'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="auth-overlay" class="auth-overlay hidden">
+    <div class="auth-card">
+      <div class="auth-brand"><span class="brand-pad" aria-hidden="true"></span><h2>Everything Sticky</h2></div>
+      <p class="auth-lead" id="auth-lead">Sign in to open your wall.</p>
+      <button id="btn-google" class="btn btn-google" type="button">
+        <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.7l6.2 5.2C36.9 40.4 44 35 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        Continue with Google
+      </button>
+      <div class="auth-divider"><span>or with email</span></div>
+      <form id="auth-form" novalidate>
+        <input id="auth-name" type="text" class="auth-input hidden" placeholder="Your name (new accounts)" autocomplete="name" />
+        <input id="auth-email" type="email" class="auth-input" placeholder="you@example.com" autocomplete="email" required />
+        <input id="auth-pass" type="password" class="auth-input" placeholder="Password" autocomplete="current-password" required minlength="6" />
+        <button id="btn-email" class="btn btn-primary auth-submit" type="submit">Sign in</button>
+      </form>
+      <div class="auth-divider"><span>or</span></div>
+      <button id="btn-demo" class="btn btn-demo" type="button">
+        <span aria-hidden="true">🗒️</span> Explore the demo wall
+      </button>
+      <button id="btn-guest" class="btn-link" type="button">Continue as guest</button>
+      <p id="auth-error" class="auth-error hidden" role="alert"></p>
+      <p class="auth-switch">New here? <a href="#" id="auth-toggle">Create an account</a></p>
+      <p class="auth-note">Your wall is private to your account. Captures processed on-device stay on your device.</p>
+    </div>
+  </div>
+
+  <div id="setup-overlay" class="setup-overlay hidden">
+    <div class="setup-card">
+      <h1>One step before the wall</h1>
+      <p>This build has no Firebase configuration yet. Create a <code>.env</code> file in the project root (copy <code>.env.example</code>) and fill in your Firebase web-app config, then reload.</p>
+      <ol>
+        <li>Create a project at <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a></li>
+        <li>AI Services → AI Logic → <strong>Get started</strong> (choose the Gemini Developer API)</li>
+        <li>Project settings → Your apps → Web app → copy the config values into <code>.env</code></li>
+        <li>Authentication → Sign-in method → enable <strong>Anonymous</strong></li>
+        <li>Build a Firestore database (native mode)</li>
+        <li>App Check → Apps → manage debug tokens → safelist the token printed in your browser console</li>
+      </ol>
+      <p class="setup-note">The config lives only in <code>.env</code> (gitignored) — public web config keys are safe by design; security comes from App Check + Firestore rules.</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-pad" aria-hidden="true"></span>
+      <h1>Everything Sticky</h1>
+    </div>
+    <div class="topbar-right">
+      <span id="model-chip" class="chip chip-checking" title="Which model will process your next capture">
+        <span class="chip-dot" aria-hidden="true"></span><span id="model-chip-text">checking model…</span>
+      </span>
+      <span id="net-chip" class="chip chip-net hidden" title="Network status">
+        <span class="chip-dot" aria-hidden="true"></span><span id="net-chip-text"></span>
+      </span>
+      <span id="user-chip" class="chip chip-user hidden" title="Signed-in account">
+        <span id="user-name"></span>
+        <button id="btn-signout" class="chip-x" title="Sign out" aria-label="Sign out">×</button>
+      </span>
+    </div>
+  </header>
+
+  <section class="dock" aria-label="Capture anything">
+    <div class="dock-tray">
+      <textarea id="capture-text" rows="2" placeholder="Paste a phrase, a quote, a whole book page…"></textarea>
+      <div class="dock-actions">
+        <button id="btn-stick" class="btn btn-primary" type="button">Stick it</button>
+        <button id="btn-photo" class="btn" type="button" title="Capture a photo — page of a book, a sign, a whiteboard">📷 Photo</button>
+        <input id="file-photo" type="file" accept="image/*" capture="environment" hidden />
+        <button id="btn-voice" class="btn" type="button" title="Dictate a capture with your voice">🎙️ Voice</button>
+        <span class="dock-hint">or drop / paste an image anywhere</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall-head">
+    <input id="filter" type="search" placeholder="Filter by word or #tag" aria-label="Filter notes" />
+    <span id="wall-count" class="wall-count"></span>
+    <span class="wall-head-actions">
+      <button id="btn-remind" class="btn btn-small" type="button" title="Get a browser notification when a note with a due time arrives">🔔 Reminders</button>
+      <button id="btn-trash" class="btn btn-small" type="button" title="Recently deleted notes">🗑 Trash <span id="trash-count"></span></button>
+    </span>
+  </section>
+
+  <div id="trash-panel" class="trash-panel hidden">
+    <div class="trash-head"><strong>Recently deleted</strong><button id="btn-trash-empty" class="btn-link" type="button">Empty trash</button></div>
+    <ul id="trash-list" class="trash-list"></ul>
+    <p id="trash-empty" class="trash-empty">Nothing here. Deleted notes wait here so a slip is never final.</p>
+  </div>
+
+  <div id="edit-overlay" class="edit-overlay hidden">
+    <div class="edit-card" role="dialog" aria-modal="true" aria-label="Edit note">
+      <h2>Edit sticky</h2>
+      <label>Title<input id="edit-title" type="text" maxlength="80" /></label>
+      <label>Body<textarea id="edit-body" rows="4" maxlength="600"></textarea></label>
+      <label>Category
+        <select id="edit-category">
+          <option>General</option><option>Ideas</option><option>Work</option>
+          <option>Errands</option><option>Places &amp; Food</option><option>Memories</option>
+        </select>
+      </label>
+      <label>Tags (comma separated, no #)<input id="edit-tags" type="text" placeholder="todo, home" /></label>
+      <label>Due (optional)<input id="edit-due" type="datetime-local" /></label>
+      <div class="edit-actions">
+        <button id="edit-cancel" class="btn" type="button">Cancel</button>
+        <button id="edit-save" class="btn btn-primary" type="button">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="wall" class="wall" aria-live="polite"></main>
+
+  <div id="empty" class="empty hidden">
+    <div class="empty-note">The wall is bare.</div>
+    <p>Capture a photo of a book page, paste a phrase, jot a thought —<br/>the AI turns each one into a sticky note. Works offline on-device.</p>
+  </div>
+
+  <div id="toast" class="toast hidden"><span id="toast-text"></span><button id="toast-action" class="toast-action hidden" type="button"></button></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
