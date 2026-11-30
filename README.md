@@ -8,7 +8,7 @@
 
 Built for **#BuildHybridAI 2026** (Firebase AI Logic hackathon), on web and iOS, sharing one Firestore wall and one note schema.
 
-* **Live web app:** http://162.35.22.145/ — tap **Explore the demo wall** to try it with no sign up
+* **Live web app:** https://162.35.22.145.sslip.io/ — tap **Explore the demo wall** to try it with no sign up
 * **Platforms:** Web (this repo) and a native iOS companion app
 
 ## The hybrid story
