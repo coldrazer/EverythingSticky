@@ -11,5 +11,14 @@ service cloud.firestore {
         && resource.data.uid == request.auth.uid
         && request.resource.data.uid == request.auth.uid;
     }
+    // The iOS app keeps its profile, settings and notes under the user doc.
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == userId;
+      match /notes/{noteId} {
+        allow read, write: if request.auth != null
+          && request.auth.uid == userId;
+      }
+    }
   }
 }
