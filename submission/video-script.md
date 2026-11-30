@@ -1,61 +1,69 @@
-# Everything Sticky — 3-Minute Demo Video Script
+# Everything Sticky — 3-Minute Demo Video Script (final, Nov 29)
 
-**Total: ~2:50 · YouTube, English · screen recordings + short talking-head intro optional**
+**Total: ~2:55 · YouTube, English, public · screen recordings of the live web app + the iOS app**
+
+**Live app:** https://162.35.22.145.sslip.io · **Highlight page:** https://3.145.167.182.sslip.io/everything-sticky/ · **Repo:** https://github.com/coldrazer/EverythingSticky
 
 > Rule of thumb per beat: show the action, show the badge. The route badge (on-device / cloud / queued) is the visual proof of the hybrid thesis — it must be legible on screen at every step.
 
 ---
 
-### 0:00–0:20 — Hook
-**Visual:** open on the sticky wall (demo board, VPS URL visible in the address bar), camera slowly zooms on the colorful board.
+### 0:00–0:18 — Hook
+**Visual:** open on the sticky wall at the HTTPS address (address bar visible), slow zoom across the colorful board of 12 notes.
 **VO:**
-> "You capture things all day — a page of a book, a whiteboard, a thought at 2am. Everything Sticky turns any of it into a sticky note. And here's the twist: it decides whether the AI thinks *on your device* or *in the cloud* — you can see it on every note."
+> "You capture things all day — a page of a book, a whiteboard, a thought at 2am. Everything Sticky turns any of it into a sticky note. And here's the twist: it decides whether the AI thinks *on your device* or *in the cloud* — and you can see that decision on every note."
 
-### 0:20–0:40 — Sign-in + demo wall
-**Visual:** log out → the login card appears → click **"Explore the demo wall"** → the pre-seeded board fills in.
+### 0:18–0:35 — Sign-in + demo wall
+**Visual:** login card → click **"Explore the demo wall"** → the seeded board fills in from Firestore.
 **VO:**
-> "Sign in with Google, email, or jump straight into the demo wall — fully seeded, synced from Firestore."
+> "Sign in with Google or email — or jump straight into the demo wall. Fully seeded, synced live from Firestore, no setup."
 
-*(If recording the seeding live, it takes a beat to appear — cut to it already filled.)*
-
-### 0:40–1:15 — The money shot: offline capture
-**Visual:** Chrome DevTools → set **Offline**. Type a quote into the capture box → press **Stick it**.
-- If on-device Gemini Nano is available: note appears instantly, badge reads **on-device** — VO emphasizes: *"zero network, zero cost, nothing left the device."*
-- If offline without a local model: the note shows a **queued** badge —
+### 0:35–1:10 — The money shot: offline capture
+**Visual:** Chrome DevTools → toggle **Offline**. Type a quote into the capture box → **Stick it**.
+- If Gemini Nano is available locally: the note appears instantly with an **on-device** badge.
+- If not: the note lands with a **queued** badge.
 **VO:**
-> "Airplane mode. No signal. The capture is queued *on the device* — Firebase AI Logic runs Gemini Nano locally when it can, and Firestore's persistent cache keeps every write safe."
+> "Airplane mode. No signal at all. Firebase AI Logic runs Gemini Nano right here on the device when it can — zero network, zero cost, nothing leaves the machine. And when there is no local model, the capture queues safely on the device instead of failing."
 
-**Visual:** re-enable network → the queued note processes and flips to its route badge; the toast reads *"Back online — queued notes stuck to the wall."*
+**Visual:** toggle network back on → the queued note processes, its badge flips, toast reads *"Back online — queued notes stuck to the wall."*
 **VO:** "The moment I'm back, it sticks."
 
-### 1:15–1:50 — Photo capture: the hybrid split
-**Visual:** snap a photo of a physical book page (or use an existing photo via drag-and-drop). Watch the route badge land: **on-device** (multimodal Gemini Nano reads the image locally) or **cloud** for a long dense page.
+### 1:10–1:40 — Photo capture: the hybrid split
+**Visual:** drag a photo of a book page onto the wall (or use the photo capture). Watch the badge land: **on-device** for the local multimodal read, or **cloud** for a long, dense page.
 **VO:**
-> "A photo of a book page — the on-device model reads it and keeps the exact quote. Photos with heavy detail hand off to the cloud model. Same app, same SDK, one line of mode selection: `prefer_on_device`."
+> "A photo of a book page. The on-device model reads it and keeps the quote word for word. A heavier page hands off to the cloud model. Same app, same SDK, one mode flag: prefer on-device."
 
-**Visual (2s):** quick code flash of `getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE })` — one shot, no scrolling.
+**Visual (2s):** code flash — `getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE })`. One shot, no scrolling.
 
-### 1:50–2:20 — Two platforms, one wall
-**Visual:** split screen (or quick switch): the **iOS app** on the left, **web dashboard** on the right, same account. Pin a note on iOS → it pins live on the web. Stick a note on web → it lands on the iOS board.
+### 1:40–2:05 — More than a note: due dates + checklists
+**Visual:** capture exactly: *"Tomorrow morning buy oat milk, eggs and sourdough, then call the dentist."* The note appears titled **Morning Grocery and Dentist Run**, with a due chip (tomorrow 9:00 AM) and four checklist steps. Tick one checkbox — it stays ticked after a page reload.
 **VO:**
-> "This is why hybrid inference shines across platforms: one Firebase AI Logic SDK, Gemini Nano on Chrome, Apple Foundation Models on iOS, cloud everywhere else — and one Firestore wall under everything, live on both."
+> "The AI doesn't just summarize — it structures. That capture came back with a due date and a checklist, and the checklist state syncs like everything else. Due notes can fire a reminder and export straight to your calendar."
 
-### 2:20–2:50 — Close: privacy + architecture
-**Visual:** zoom on a note's **on-device** badge; quick cut of the header chip; end card with the repo URL.
+### 2:05–2:35 — The iOS app
+**Visual:** cut to the iPhone: the **Everything is Sticky!** dashboard — Live Synced badge on screen — Snap a photo of something on the desk; Vision OCR extracts the text and the note sticks, color-filed. Quick scroll of the board (7 stickies), then open Settings and show **Sync Status: Live Synced**.
 **VO:**
-> "Sensitive captures stay on the device — processed privately, free, in milliseconds. The cloud only steps in when it adds value. Everything Sticky: capture anything, stick it anywhere, trust where it's computed."
+> "The same idea, native on iOS. Snap a photo and on-device OCR plus Apple Intelligence organize it into the same six color categories. It syncs to the same Firebase project, under the same account — and the iOS app is on TestFlight for the judging period."
 
-**End card (hold 5s):** `Everything Sticky · #BuildHybridAI · Firebase AI Logic hybrid inference · repo URL · live demo URL (162.35.22.145)`
+*(Production truth note: web and iOS keep their notes in sibling collections under the same project and account; do not stage a shot claiming a note sticks on one platform and appears on the other — it won't, and the video must only show what the apps really do.)*
+
+### 2:35–2:55 — Close: privacy + architecture
+**Visual:** zoom on an **on-device** badge; quick shot of the highlight page; end card (hold the last 5s).
+**VO:**
+> "Sensitive captures stay on the device — processed privately, free, in milliseconds. The cloud only steps in when it adds value. Everything Sticky: capture anything, stick it anywhere, and trust where it's computed."
+
+**End card:** `Everything Sticky · #BuildHybridAI · Firebase AI Logic hybrid inference` + `https://162.35.22.145.sslip.io` + `github.com/coldrazer/EverythingSticky`
 
 ---
 
 ## Shot list / production notes
 
-1. **Record at 1440p+, browser zoomed to 110–125%** — badges and chips must be readable after YouTube compression.
-2. **Pre-conditions to verify before recording:**
-   - Chrome 139+, `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` enabled
-   - `await LanguageModel.availability()` → `available` (pre-download with `LanguageModel.create()` if needed)
-   - App Check debug token safelisted; demo user exists; demo wall seeded once (log in once as demo before recording)
-3. **The offline beat is scripted, not improvised:** rehearse the DevTools offline toggle so the queued→stuck transition happens in one clean cut.
-4. **Route badges are the protagonist:** if a capture routes unexpectedly (e.g. cloud when you expected on-device), that's fine — narrate it as the SDK's intelligence, not a mistake.
-5. Keep the whole cut **under 3:00** — judges evaluate only the first 3 minutes.
+1. **Record at 1440p or higher, browser zoom 110–125%** — badges and chips must survive YouTube compression.
+2. **Verify before recording:**
+   - Chrome 139+, `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` enabled; check `await LanguageModel.availability()` returns `available` (warm the model with `LanguageModel.create()` first if needed).
+   - Open the live site once and sign in as the demo user so the wall of 12 is loaded; empty the trash panel so no test notes linger.
+   - iPhone: open the app once so it shows **Live Synced** with 7 stickies before you record the iOS beat.
+   - Rehearse the DevTools offline toggle so the queued → stuck transition is one clean cut.
+3. **If a capture routes unexpectedly** (cloud when you expected on-device), narrate it as the SDK choosing — that is the thesis working, not a mistake.
+4. **Keep the final cut under 3:00.** Judges evaluate only the first 3 minutes.
+5. Upload to YouTube as **public**, English title and description; paste the video URL into the Devpost form along with the HTTPS live app URL.
